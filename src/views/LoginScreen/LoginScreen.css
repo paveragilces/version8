@@ -1,4 +1,4 @@
-/* src/views/LoginScreen/LoginScreen.css */
+/* --- 1. ESTILOS BASE DE LA PANTALLA --- */
 .loginContainer {
   display: flex;
   justify-content: center;
@@ -6,177 +6,175 @@
   min-height: 100vh;
   flex-direction: column;
   background-color: #f7f9fa;
-  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAAnElEQVR42u3RMREAAAgEMcC/gQkvMwZIvaZrSg8/gI8gIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIi8N0SN/kQP+pGaj/AAAAAASUVORK5CYII=);
+  padding: 20px;
+  box-sizing: border-box;
 }
 
 .loginBox {
   background-color: white;
-  padding: 40px;
+  padding: 32px;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
   text-align: center;
-  width: 450px;
-  max-width: 95%;
-  overflow: hidden;
+  width: 420px;
+  max-width: 100%;
 }
 
-/* --- ESTILOS PARA EL CONTENEDOR Y EL LOGO DE IMAGEN (SVG) --- */
-.loginLogoContainer {
-  margin-bottom: 30px; /* Más espacio debajo del logo */
-  margin-top: -10px; /* Ajuste si el SVG tiene espacio extra arriba */
+.loginLogo {
+  font-size: 42px;
+  font-weight: bold;
+  color: var(--color-primary-dark);
+  margin-bottom: 16px;
 }
 
-.loginImageLogo {
-  max-width: 250px; /* Ajusta el ancho máximo del logo SVG */
-  height: auto;     /* Mantiene la proporción */
-  display: block;   /* Para centrarlo con margin auto */
-  margin: 0 auto;   /* Centra la imagen horizontalmente */
-  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.05)); /* Sutil sombra para destacar */
+.loginLogoSub {
+  color: var(--color-primary-light);
+  font-weight: 500;
 }
-/* --- FIN DE ESTILOS DE LOGO --- */
 
+/* El panel que contiene los botones (se muestra 1 a la vez) */
+.loginViewPanel {
+  width: 100%;
+}
 
 .loginTitle {
   font-size: 24px;
-  color: #333;
-  margin-bottom: 10px;
   font-weight: 600;
-  min-height: 29px;
+  color: #1a202c;
+  margin-bottom: 4px;
 }
 
 .loginSubtitle {
   font-size: 16px;
-  color: #555;
-  margin-bottom: 30px;
-  min-height: 20px;
-}
-
-/* --- ESTILOS DE ANIMACIÓN --- */
-.loginAnimatedContainer {
-  position: relative;
-  min-height: 150px;
-  display: flex;
-  flex-direction: column;
-}
-
-.loginView {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.loginView.hidden {
-  opacity: 0;
-  transform: scale(0.95);
-  pointer-events: none;
-}
-
-.loginView.visible {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-}
-
-.loginView:first-child {
-  position: relative;
-}
-
-/* --- LAYOUTS DE VISTAS --- */
-.loginView.main-view {
-  flex-direction: row;
-}
-
-.loginView.internal-view {
-  flex-direction: column;
-  gap: 10px;
-}
-
-.internalButtonRow {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  width: 100%;
+  color: #4a5568;
+  margin-bottom: 24px;
+  min-height: 24px; /* Evita que el texto "salte" */
 }
 
 
+/* --- 2. BOTONES Y LISTAS --- */
+
+/* Botón "Volver" */
 .loginBackButton {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 8px;
-  background: transparent;
+  font-size: 15px;
+  font-weight: 500;
+  color: #4a5568;
+  background: none;
   border: none;
-  color: #555;
-  font-size: 16px;
-  font-weight: 600;
   cursor: pointer;
-  padding: 5px;
-  border-radius: 8px;
-  margin-bottom: 5px;
-  transition: background-color 0.2s;
-  width: fit-content;
+  margin-bottom: 12px;
+  float: left; /* Lo alinea a la izquierda */
+  padding: 4px;
+  border-radius: 6px;
 }
-
 .loginBackButton:hover {
-  background-color: #f0f0f0;
+  color: #005a3a;
+  background-color: #f7f9fa;
 }
 
-/* --- NUEVO ESTILO DE BOTÓN "CHOICE" --- */
-.loginChoiceButton {
-  border: 2px solid #005a3a;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+
+/* --- ESTILO "TARJETA" (NUEVO) ---
+   Usado solo para la VISTA PRINCIPAL 
+*/
+.loginCardGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 columnas */
+  gap: 16px;
+  width: 100%;
+  clear: both; /* Limpia el float del botón "Volver" (aunque no esté) */
+}
+
+.loginSelectCard {
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* Icono arriba, texto abajo */
   align-items: center;
   justify-content: center;
-  flex: 1;
-  padding: 20px 15px;
-  gap: 10px;
-  font-size: 16px;
-  font-weight: 600;
+  
   width: 100%;
+  height: 140px;
+  padding: 20px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background-color: #f9fafb;
+  
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a202c;
+  text-align: center;
+  
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
 
-.loginChoiceButton .buttonText {
-  line-height: 1.2;
-}
-
-/* --- VARIANTES DE COLOR --- */
-.loginChoiceButton.outline-primary {
-  background-color: #ffffff;
-  color: #005a3a;
-}
-.loginChoiceButton.outline-primary:hover {
+.loginSelectCard:hover {
+  border-color: var(--color-primary-dark);
   background-color: #f0f9f5;
-  border-color: #004a2f;
-  color: #004a2f;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 90, 58, 0.1);
+  color: var(--color-primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 90, 58, 0.1);
 }
 
-.loginChoiceButton.solid-primary {
-  background-color: #005a3a;
-  border-color: #005a3a;
-  color: #ffffff;
-}
-.loginChoiceButton.solid-primary:hover {
-  background-color: #004a2f;
-  border-color: #004a2f;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 90, 58, 0.2);
+.loginSelectCard .icon-svg {
+  color: var(--color-primary);
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  transition: all 0.2s ease-in-out;
 }
 
-/* --- TAMAÑO PARA BOTONES INTERNOS --- */
-.internalButtonRow .loginChoiceButton {
-  padding: 15px 10px;
-  font-size: 14px;
-  gap: 8px;
+.loginSelectCard:hover .icon-svg {
+  color: var(--color-primary-dark);
+}
+
+
+/* --- ESTILO "LISTA" (EXISTENTE) ---
+   Usado para las VISTAS INTERNAS 
+*/
+.loginButtonList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  clear: both;
+}
+
+.loginSelectButton {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background-color: #f9fafb;
+  
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a202c;
+  text-align: left;
+  
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.loginSelectButton:hover {
+  border-color: var(--color-primary-dark);
+  background-color: #f0f9f5;
+  color: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 90, 58, 0.08);
+}
+
+.loginSelectButton .icon-svg {
+  color: var(--color-primary);
+  transition: all 0.2s ease-in-out;
+}
+
+.loginSelectButton:hover .icon-svg {
+  color: var(--color-primary-dark);
 }

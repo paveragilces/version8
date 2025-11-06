@@ -1,112 +1,106 @@
 import React, { useState } from 'react';
 import Icon from '../../components/ui/Icon';
 import { ICONS } from '../../config/icons';
-import './LoginScreen.css';
+import './LoginScreen.css'; // Usamos el CSS normal
+
+// Importamos todos los íconos que usaremos
+const { 
+  producer, 
+  manager, 
+  technician, 
+  visitor, 
+  checkIn, 
+  dashboard, 
+  userPlus,  
+  arrowLeft  
+} = ICONS; 
 
 /**
- * Pantalla de Login con tu logo Lytiks SVG.
- * Mantiene la lógica de 2 pasos (Administrativo / Ingreso a Finca).
+ * Pantalla de Login (Pública) - VISTA MEJORADA (Tarjetas + Lista)
  */
 const LoginScreen = ({ onLogin }) => {
-  const [selection, setSelection] = useState('main'); // 'main', 'admin', 'access'
-
-  // Componente interno para el botón de volver
-  const BackButton = () => (
-    <button className="loginBackButton" onClick={() => setSelection('main')}>
-      <Icon path={ICONS.back} size={20} /> Volver
-    </button>
-  );
-
-  const titles = {
-    main: {
-      title: 'Bienvenido',
-      subtitle: 'Seleccione su tipo de ingreso'
-    },
-    admin: {
-      title: 'Acceso Administrativo',
-      subtitle: 'Seleccione su rol para continuar'
-    },
-    access: {
-      title: 'Control de Ingreso',
-      subtitle: 'Identifíquese para continuar'
-    }
-  };
+  // 'main', 'admin', 'finca'
+  const [view, setView] = useState('main'); 
 
   return (
     <div className="loginContainer">
       <div className="loginBox">
-        {/* --- AQUÍ ESTÁ EL CAMBIO CON TU NUEVA URL --- */}
-        <div className="loginLogoContainer">
-          <img
-            src="https://res.cloudinary.com/do4vybtt4/image/upload/v1762369002/Lytiks-02_indfgk.svg"
-            alt="Lytiks Logo"
-            className="loginImageLogo"
-          />
+        
+        <div className="loginLogo">
+          <span>Agro</span>
+          <span className="loginLogoSub">Aliados</span>
         </div>
-        {/* --- FIN DEL CAMBIO DEL LOGO --- */}
-
-        <h1 className="loginTitle">{titles[selection].title}</h1>
-        <p className="loginSubtitle">{titles[selection].subtitle}</p>
-
-        {/* Contenedor animado para las vistas */}
-        <div className="loginAnimatedContainer">
-
-          {/* Vista 1: Principal (main) */}
-          <div className={`loginView main-view ${selection === 'main' ? 'visible' : 'hidden'}`}>
-            <button
-              className="loginChoiceButton outline-primary"
-              onClick={() => setSelection('admin')}
-            >
-              <Icon path={ICONS.dashboard} size={30} />
-              <span className="buttonText">Administrativo</span>
-            </button>
-            <button
-              className="loginChoiceButton solid-primary"
-              onClick={() => setSelection('access')}
-            >
-              <Icon path={ICONS.visit} size={30} />
-              <span className="buttonText">Ingreso a Finca</span>
-            </button>
-          </div>
-
-          {/* Vista 2: Administrativo (admin) */}
-          <div className={`loginView internal-view ${selection === 'admin' ? 'visible' : 'hidden'}`}>
-            <BackButton />
-            <div className="internalButtonRow">
-              <button className="loginChoiceButton outline-primary" onClick={() => onLogin('manager')}>
-                <Icon path={ICONS.manager} size={24} />
-                <span className="buttonText">Gerente</span>
+        
+        {/* --- VISTA 1: PRINCIPAL (Con Tarjetas) --- */}
+        {view === 'main' && (
+          <div className="loginViewPanel">
+            <h1 className="loginTitle">Bienvenido</h1>
+            <p className="loginSubtitle">Por favor, selecciona tu portal de ingreso.</p>
+            
+            {/* --- NUEVA ESTRUCTURA DE TARJETAS --- */}
+            <div className="loginCardGrid">
+              <button className="loginSelectCard" onClick={() => setView('admin')}>
+                <Icon path={dashboard} size="36px" />
+                <span>Portal Administrativo</span>
               </button>
-              <button className="loginChoiceButton outline-primary" onClick={() => onLogin('producer')}>
-                <Icon path={ICONS.user} size={24} />
-                <span className="buttonText">Productor</span>
-              </button>
-              <button className="loginChoiceButton outline-primary" onClick={() => onLogin('technician')}>
-                <Icon path={ICONS.technician} size={24} />
-                <span className="buttonText">Técnico</span>
+              <button className="loginSelectCard" onClick={() => setView('finca')}>
+                <Icon path={userPlus} size="36px" />
+                <span>Ingreso a Finca</span>
               </button>
             </div>
           </div>
+        )}
 
-          {/* Vista 3: Ingreso a Finca (access) */}
-          <div className={`loginView internal-view ${selection === 'access' ? 'visible' : 'hidden'}`}>
-            <BackButton />
-            <div className="internalButtonRow">
-              <button className="loginChoiceButton solid-primary" onClick={() => onLogin('public', 'visitorForm')}>
-                <Icon path={ICONS.visit} size={24} />
-                <span className="buttonText">Visitante</span>
+        {/* --- VISTA 2: ADMIN (Con Lista) --- */}
+        {view === 'admin' && (
+          <div className="loginViewPanel">
+            <button className="loginBackButton" onClick={() => setView('main')}>
+              <Icon path={arrowLeft} size="16px" /> Volver
+            </button>
+            <h1 className="loginTitle">Portal Administrativo</h1>
+            <p className="loginSubtitle">Selecciona tu rol.</p>
+            
+            {/* Mantenemos la lista original */}
+            <div className="loginButtonList">
+              <button className="loginSelectButton" onClick={() => onLogin('producer')}>
+                <Icon path={producer} />
+                <span>Productor</span>
               </button>
-              <button
-                className="loginChoiceButton solid-primary"
-                onClick={() => onLogin('public', 'visitorCheckIn')}
-              >
-                <Icon path={ICONS.checkCircle} size={24} />
-                <span className="buttonText">Portería</span>
+              <button className="loginSelectButton" onClick={() => onLogin('manager')}>
+                <Icon path={manager} />
+                <span>Líder</span> 
+              </button>
+              <button className="loginSelectButton" onClick={() => onLogin('technician')}>
+                <Icon path={technician} />
+                <span>Técnico</span>
               </button>
             </div>
           </div>
+        )}
+        
+        {/* --- VISTA 3: INGRESO A FINCA (Con Lista) --- */}
+        {view === 'finca' && (
+          <div className="loginViewPanel">
+            <button className="loginBackButton" onClick={() => setView('main')}>
+              <Icon path={arrowLeft} size="16px" /> Volver
+            </button>
+            <h1 className="loginTitle">Ingreso a Finca</h1>
+            <p className="loginSubtitle">Selecciona tu portal.</p>
+            
+            {/* Mantenemos la lista original */}
+            <div className="loginButtonList">
+              <button className="loginSelectButton" onClick={() => onLogin('public', 'visitorForm')}>
+                <Icon path={visitor} />
+                <span>Portal de Visitantes</span>
+              </button>
+              <button className="loginSelectButton" onClick={() => onLogin('public', 'visitorCheckIn')}>
+                <Icon path={checkIn} />
+                <span>Portal de Portería</span>
+              </button>
+            </div>
+          </div>
+        )}
 
-        </div>
       </div>
     </div>
   );
